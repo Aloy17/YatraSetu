@@ -2,7 +2,9 @@
 
 YatraSetu uses **JSON Schema Draft 2020-12** in [`tools/schemas.py`](../tools/schemas.py) to validate tool-call arguments before any tool can be considered for execution.
 
-> **Project Assumption Note:** The five-digit train-number pattern (`^[0-9]{5}$`) used in `book_ticket` is a project assumption, not an explicit requirement from the original case study.
+> **Project Assumption Notes:**
+> - The five-digit train-number pattern (`^[0-9]{5}$`) used in `book_ticket` is a project assumption, not an explicit requirement from the original case study.
+> - The station-code pattern (`^[A-Z]{2,5}$`) used in `search_trains` is a project-level validation rule; the original case study does not explicitly prescribe this exact character length.
 
 ---
 

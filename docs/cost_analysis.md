@@ -11,6 +11,8 @@ This analysis compares the daily LLM retry token cost before and after introduci
 - **Input token cost:** ₹40 per million tokens
 - **Output token cost:** ₹120 per million tokens
 
+> **Assumption Note:** The **2% failure rate** is the target scenario supplied for this comparison. This simulation does not measure or demonstrate an actual reduction from 14% to 2%.
+
 ---
 
 ## 2. Step-by-Step Calculations

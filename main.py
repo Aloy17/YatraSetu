@@ -52,6 +52,23 @@ def evaluate_tool_call(tool_call):
     }
 
 
+def _get_confirmation_status(needs_confirmation, execution_decision):
+    """Return a clear confirmation status matching the execution decision."""
+    if not needs_confirmation:
+        return "Not required"
+    if execution_decision == "NOT READY – Arguments are incomplete.":
+        return "Not requested – incomplete arguments"
+    if execution_decision == "REJECTED_INVALID_ARGUMENTS":
+        return "Not requested – invalid arguments"
+    if execution_decision == "REJECTED_INTENT_MISMATCH":
+        return "Not requested – intent mismatch"
+    if execution_decision == "REJECTED_UNKNOWN_TOOL":
+        return "Not requested – unknown tool"
+    if execution_decision == "AWAITING_CONFIRMATION":
+        return "Awaiting user confirmation"
+    return "Confirmed by user"
+
+
 def print_validation_report(evaluated_results):
     """Display the validation, intent, confirmation, and execution report."""
     print("YatraSetu Travel Desk – Tool Call Validator")
@@ -60,8 +77,11 @@ def print_validation_report(evaluated_results):
     for entry in evaluated_results:
         validation = entry["validation"]
         intent_label = "MATCH" if entry["intent_match"] else "MISMATCH"
-        confirmation_label = (
-            "REQUIRED" if entry["requires_confirmation"] else "NOT REQUIRED"
+        confirmation_policy = (
+            "Required" if entry["requires_confirmation"] else "Not required"
+        )
+        confirmation_status = _get_confirmation_status(
+            entry["requires_confirmation"], entry["execution"]
         )
 
         print(f"{validation['id']} – {validation['tool']}")
@@ -72,7 +92,8 @@ def print_validation_report(evaluated_results):
 
         print(f"Intent: {intent_label}")
         print(f"Reason: {entry['intent_reason']}")
-        print(f"Confirmation: {confirmation_label}")
+        print(f"Confirmation policy: {confirmation_policy}")
+        print(f"Confirmation status: {confirmation_status}")
         if entry["confirmation_prompt"]:
             print(f"Confirmation Prompt: {entry['confirmation_prompt']}")
         print(f"Execution: {entry['execution']}")

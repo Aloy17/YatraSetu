@@ -99,6 +99,13 @@ class TestConfirmationAndExecution(unittest.TestCase):
         decision = decide_execution(validation, intent_match=True, user_confirmed=True)
         self.assertEqual(decision, "NOT READY – Arguments are incomplete.")
 
+    def test_unknown_tool_rejected_even_if_valid_and_confirmed(self):
+        """Unknown tools must fail safely and never receive READY_TO_EXECUTE."""
+        validation = {"id": "T_UNKNOWN", "tool": "delete_all_bookings", "status": "VALID"}
+        self.assertTrue(requires_confirmation("delete_all_bookings"))
+        decision = decide_execution(validation, intent_match=True, user_confirmed=True)
+        self.assertEqual(decision, "REJECTED_UNKNOWN_TOOL")
+
     def test_invalid_arguments_never_ready_to_execute(self):
         """Invalid arguments must be rejected even if intent matches and confirmed."""
         validation = {"id": "T2", "tool": "get_pnr_status", "status": "INVALID"}

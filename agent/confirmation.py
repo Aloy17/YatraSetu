@@ -24,11 +24,13 @@ def requires_confirmation(tool_name):
     """
     Return True if the given tool requires explicit user confirmation
     before execution, based on TOOL_DEFINITIONS.
+
+    Unknown tools fail closed (return True) so they are never treated as read-only.
     """
     tool_info = TOOL_DEFINITIONS.get(tool_name)
     if tool_info is None:
-        return False
-    return bool(tool_info.get("requires_confirmation", False))
+        return True
+    return bool(tool_info.get("requires_confirmation", True))
 
 
 def _format_display_date(date_str):
@@ -93,12 +95,16 @@ def decide_execution(validation_result, intent_match, user_confirmed=False):
     Determine whether a tool call is eligible for simulated execution.
 
     Follows strict safety order:
-    1. Arguments must be VALID (not INVALID or INCOMPLETE).
-    2. User intent must match the selected tool.
-    3. If confirmation is required, explicit approval (user_confirmed=True) is needed.
+    1. Reject unknown tools explicitly (never treat unknown tools as read-only).
+    2. Arguments must be VALID (not INVALID or INCOMPLETE).
+    3. User intent must match the selected tool.
+    4. If confirmation is required, explicit approval (user_confirmed=True) is needed.
     """
     validation_status = validation_result.get("status")
     tool_name = validation_result.get("tool", "")
+
+    if tool_name not in TOOL_DEFINITIONS:
+        return "REJECTED_UNKNOWN_TOOL"
 
     if validation_status == "INCOMPLETE":
         return "NOT READY – Arguments are incomplete."
