@@ -1,0 +1,17 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS metadata
+.DS_Store
+
+# Temporary / editor files
+*.tmp
+*.log
+.vscode/
+.idea/

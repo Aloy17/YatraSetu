@@ -1,0 +1,57 @@
+[
+  {
+    "id": "T1",
+    "user_prompt": "Status of PNR 4512378960?",
+    "tool": "get_pnr_status",
+    "arguments": {
+      "pnr": "4512378960"
+    }
+  },
+  {
+    "id": "T2",
+    "user_prompt": "Status of PNR 0451237896?",
+    "tool": "get_pnr_status",
+    "arguments": {
+      "pnr": 451237896
+    }
+  },
+  {
+    "id": "T3",
+    "user_prompt": "Pune to Delhi trains on 15 Dec, 3AC",
+    "tool": "search_trains",
+    "arguments": "search_trains({\"from code\": \"PUNE\", \"date\": \"15/12/2026\", \"class\": \"3A\"} \"to code\": \"NDLS\", ...)"
+  },
+  {
+    "id": "T4",
+    "user_prompt": "Mumbai to Madgaon on 20 Dec, sleeper",
+    "tool": "search_trains",
+    "arguments": "search_trains({\"from code\": \"CSMT\" \"to code\": \"MAO\", \"date\": \"2026-12-20\", \"class\": \"Sleeper\"})"
+  },
+  {
+    "id": "T5",
+    "user_prompt": "Book for our family of seven",
+    "tool": "book_ticket",
+    "arguments": "{\"passengers\": [7 names]}"
+  },
+  {
+    "id": "T6",
+    "user_prompt": "Is my PNR 4512378960 confirmed?",
+    "tool": "cancel_ticket",
+    "arguments": {
+      "pnr": "4512378960"
+    }
+  },
+  {
+    "id": "T7",
+    "user_prompt": "Trains from Mumbai to Goa tomorrow",
+    "tool": "search_trains",
+    "arguments": "search_trains({\"from code\": \"Mumbai\", \"to code\": \"Goa\", ...})"
+  },
+  {
+    "id": "T8",
+    "user_prompt": "Book 2 seats on 12051 on 20 Dec in CC",
+    "tool": "book_ticket",
+    "arguments": "{\"train no\": \"12051\", \"date\": \"2026-12-20\", \"class\": \"CC\", \"passengers\": [2 names]}",
+    "execution_status": "Executed immediately without confirmation."
+  }
+]
